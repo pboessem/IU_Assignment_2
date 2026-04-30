@@ -44,6 +44,17 @@ class Csv_handling:
         self.filename = filename
         self.df = self._load()
 
+    def __repr__(self):
+        """Return a short, human-readable representation of the loader.
+
+        Returns:
+            str: ``"<ClassName filename rows=N cols=M>"`` - useful for
+            quick debugging via ``print(obj)`` or ``repr(obj)``.
+        """
+        rows, cols = self.df.shape
+        return (f"<{type(self).__name__} {self.filename} "
+                f"rows={rows} cols={cols}>")
+
     def _load(self):
         """Read ``self.filename`` as CSV and return the DataFrame.
 
